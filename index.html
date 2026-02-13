@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TTWebsite — Project Statistics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #22c55e;
+        --green-80: rgba(34, 197, 94, 0.8);
+        --green-20: rgba(34, 197, 94, 0.2);
+        --green-10: rgba(34, 197, 94, 0.1);
+        --green-05: rgba(34, 197, 94, 0.05);
+        --purple: #a855f7;
+        --purple-20: rgba(168, 85, 247, 0.2);
+        --black: #000000;
+        --card: #1a1a1a;
+        --card-hover: #242424;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hover: rgba(255, 255, 255, 0.15);
+        --text: #ffffff;
+        --text-muted: rgba(255, 255, 255, 0.5);
+        --text-dim: rgba(255, 255, 255, 0.3);
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background: var(--black);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 24px;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+        padding: 80px 0 48px;
+        position: relative;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          var(--green-05) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--green), var(--purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 1;
+        letter-spacing: -0.02em;
+      }
+      .hero .subtitle,
+      .hero .subtitle a {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        font-weight: 400;
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero .badges {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 500;
+      }
+      .badge-duration {
+        background: var(--green-10);
+        color: var(--green);
+        border: 1px solid var(--green-20);
+      }
+      .badge-tech {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+      }
+
+      /* Metric Cards */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 40px 0;
+      }
+      .metric-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+      .metric-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: var(--border-hover);
+        transform: translateY(-2px);
+      }
+      .metric-value {
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .metric-label {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        margin-top: 8px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .mc-green .metric-value {
+        color: var(--green);
+      }
+      .mc-purple .metric-value {
+        color: var(--purple);
+      }
+      .mc-white .metric-value {
+        color: var(--text);
+      }
+      .mc-muted .metric-value {
+        color: var(--text-muted);
+      }
+
+      /* Section */
+      .section {
+        margin: 56px 0;
+      }
+      .section-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: -0.01em;
+      }
+      .section-title::before {
+        content: "";
+        width: 3px;
+        height: 20px;
+        border-radius: 2px;
+        background: var(--green);
+      }
+
+      /* Team Grid */
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 12px;
+      }
+      .team-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.2s ease;
+      }
+      .team-card:hover {
+        border-color: var(--border-hover);
+        background: var(--card-hover);
+      }
+      .avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--black);
+        flex-shrink: 0;
+      }
+      .avatar-outline {
+        color: white !important;
+        background: transparent !important;
+        border: 2px solid white;
+      }
+      .team-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .team-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+      .team-stats {
+        display: flex;
+        gap: 16px;
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        margin-bottom: 8px;
+      }
+      .team-stats span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .stat-add {
+        color: var(--green) !important;
+      }
+      .stat-del {
+        color: #ef4444 !important;
+      }
+      .team-bar {
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+      }
+      .team-bar-fill {
+        height: 100%;
+        border-radius: 2px;
+      }
+
+      /* Monthly chart */
+      .chart-monthly {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 220px;
+        padding: 20px 0;
+      }
+      .chart-bar-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        height: 100%;
+        justify-content: flex-end;
+      }
+      .chart-bar {
+        width: 100%;
+        border-radius: 4px 4px 1px 1px;
+        min-height: 4px;
+        transition: all 0.5s ease;
+      }
+      .chart-bar:hover {
+        filter: brightness(1.2);
+      }
+      .chart-bar-label {
+        font-size: 0.68rem;
+        color: var(--text-dim);
+        writing-mode: vertical-lr;
+        transform: rotate(180deg);
+      }
+      .chart-bar-value {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      /* Activity grid */
+      .activity-row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .activity-card {
+        flex: 1;
+        min-width: 280px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .activity-card h3 {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        margin-bottom: 16px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .dow-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .dow-label {
+        width: 80px;
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        text-align: right;
+      }
+      .dow-bar {
+        height: 22px;
+        border-radius: 4px;
+        min-width: 2px;
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+        font-size: 0.7rem;
+        color: white;
+        font-weight: 600;
+      }
+      .hour-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 3px;
+      }
+      .hour-label {
+        width: 38px;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .hour-bar {
+        height: 14px;
+        border-radius: 3px;
+        min-width: 2px;
+      }
+
+      /* Code breakdown */
+      .code-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .code-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        transition: border-color 0.2s;
+      }
+      .code-item:hover {
+        border-color: var(--border-hover);
+      }
+      .code-item-label {
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        margin-bottom: 4px;
+      }
+      .code-item-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .code-item-sub {
+        font-size: 0.72rem;
+        color: var(--text-dim);
+      }
+
+      /* Fun facts */
+      .facts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .fact-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        transition: border-color 0.2s;
+      }
+      .fact-card:hover {
+        border-color: var(--border-hover);
+      }
+      .fact-icon {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+      }
+      .fact-label {
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .fact-value {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+        word-break: break-word;
+        line-height: 1.5;
+      }
+
+      /* Branch pipeline */
+      .pipeline {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .pipeline-node {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 24px;
+        text-align: center;
+        min-width: 140px;
+        transition: all 0.2s;
+      }
+      .pipeline-node:hover {
+        border-color: var(--green-20);
+      }
+      .pipeline-node-name {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+      .pipeline-node-count {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--green);
+        margin-top: 4px;
+      }
+      .pipeline-arrow {
+        color: var(--text-dim);
+        font-size: 1.5rem;
+        padding: 0 6px;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 48px 0 20px;
+        color: var(--text-dim);
+        font-size: 0.75rem;
+      }
+      .footer a {
+        color: var(--green);
+        text-decoration: none;
+      }
+
+      /* Powered by badge */
+      .powered {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 4px 12px;
+        border-radius: 6px;
+        background: var(--green-05);
+        border: 1px solid var(--green-20);
+        font-size: 0.72rem;
+        color: var(--green);
+      }
+      .team-gif {
+        margin-bottom: 40px;
+        max-width: 300px;
+        width: 100%;
+      }
+
+      /* ── Responsive ────────────────────────────── */
+      @media (max-width: 768px) {
+        .container {
+          padding: 24px 16px;
+        }
+        .hero {
+          padding: 48px 0 32px;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .hero .subtitle {
+          font-size: 0.95rem;
+        }
+        .hero::before {
+          width: 350px;
+          height: 350px;
+        }
+        .badges {
+          gap: 6px !important;
+        }
+        .badge {
+          padding: 5px 10px;
+          font-size: 0.72rem;
+        }
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+          margin: 28px 0;
+        }
+        .metric-card {
+          padding: 20px 16px;
+        }
+        .metric-value {
+          font-size: 2rem;
+        }
+        .metric-label {
+          font-size: 0.72rem;
+        }
+        .section {
+          margin: 40px 0;
+        }
+        .section-title {
+          font-size: 1.15rem;
+        }
+        .pipeline {
+          flex-direction: column;
+          align-items: center;
+          gap: 0;
+        }
+        .pipeline-node {
+          min-width: 200px;
+          width: 100%;
+          max-width: 280px;
+        }
+        .pipeline-arrow {
+          transform: rotate(90deg);
+          padding: 4px 0;
+          font-size: 1.2rem;
+        }
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-card {
+          padding: 16px;
+        }
+        .avatar {
+          width: 44px;
+          height: 44px;
+          font-size: 0.85rem;
+        }
+        .chart-monthly {
+          height: 160px;
+          gap: 4px;
+        }
+        .chart-bar-label {
+          font-size: 0.6rem;
+        }
+        .chart-bar-value {
+          font-size: 0.65rem;
+        }
+        .activity-row {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .activity-card {
+          min-width: unset;
+        }
+        .dow-label {
+          width: 70px;
+          font-size: 0.72rem;
+        }
+        .dow-bar {
+          height: 18px;
+          font-size: 0.65rem;
+          padding-left: 8px;
+        }
+        .code-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 8px;
+        }
+        .code-item {
+          padding: 12px;
+        }
+        .code-item-value {
+          font-size: 1.2rem;
+        }
+        .facts-grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .fact-card {
+          padding: 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 16px 12px;
+        }
+        .hero {
+          padding: 36px 0 24px;
+        }
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+        .hero .subtitle {
+          font-size: 0.85rem;
+          margin-bottom: 20px;
+        }
+        .metrics {
+          gap: 8px;
+          margin: 20px 0;
+        }
+        .metric-card {
+          padding: 16px 12px;
+        }
+        .metric-value {
+          font-size: 1.6rem;
+        }
+        .metric-label {
+          font-size: 0.68rem;
+          letter-spacing: 0.04em;
+        }
+        .chart-monthly {
+          height: 130px;
+          gap: 3px;
+        }
+        .chart-bar-value {
+          font-size: 0.6rem;
+        }
+        .code-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .facts-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-stats {
+          gap: 10px;
+          font-size: 0.72rem;
+        }
+        .pipeline-node {
+          padding: 12px 16px;
+        }
+        .pipeline-node-count {
+          font-size: 1.1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="hero">
+        <img src="team2.gif" alt="TTWebsite" class="team-gif" />
+        <h1>TTWebsite</h1>
+        <p class="subtitle">
+          <a href="www.transportation.trimble.com" target="_blank"
+            >www.transportation.trimble.com</a
+          >
+          — Project Development Statistics
+        </p>
+        <div class="badges">
+          <span class="badge badge-duration"
+            >2025-06-03 &rarr; 2026-02-13 &nbsp;&middot;&nbsp; 8 months (255
+            days)</span
+          >
+          <span class="badge badge-tech">Pimcore 12</span>
+          <span class="badge badge-tech">PHP 8.3</span>
+          <span class="badge badge-tech">TypeScript</span>
+          <span class="badge badge-tech">Tailwind CSS</span>
+          <span class="badge badge-tech">Vite</span>
+          <span class="badge badge-tech">Docker</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-card mc-green">
+          <div class="metric-value">604</div>
+          <div class="metric-label">Total Commits</div>
+        </div>
+        <div class="metric-card mc-white">
+          <div class="metric-value">58520</div>
+          <div class="metric-label">Lines Added</div>
+        </div>
+        <div class="metric-card mc-purple">
+          <div class="metric-value">662</div>
+          <div class="metric-label">Files in Repo</div>
+        </div>
+        <div class="metric-card mc-muted">
+          <div class="metric-value">6</div>
+          <div class="metric-label">Contributors</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Branch Pipeline</div>
+        <div class="pipeline">
+          <div class="pipeline-node">
+            <div class="pipeline-node-name">development</div>
+            <div class="pipeline-node-count">604</div>
+          </div>
+          <div class="pipeline-arrow">&rarr;</div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-name">integration</div>
+            <div class="pipeline-node-count">736</div>
+          </div>
+          <div class="pipeline-arrow">&rarr;</div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-name">acceptance</div>
+            <div class="pipeline-node-count">779</div>
+          </div>
+          <div class="pipeline-arrow">&rarr;</div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-name">production</div>
+            <div class="pipeline-node-count">800</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Team</div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="avatar" style="background: #22c55e">NK</div>
+            <div class="team-info">
+              <div class="team-name">Natasha Kornilova</div>
+              <div class="team-stats">
+                <span>326 commits</span>
+                <span class="stat-add">+816</span>
+                <span class="stat-del">-10217</span>
+              </div>
+              <div class="team-bar">
+                <div
+                  class="team-bar-fill"
+                  style="width: 100%; background: #22c55e"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" style="background: #a855f7">IS</div>
+            <div class="team-info">
+              <div class="team-name">Ivan Stinsky</div>
+              <div class="team-stats">
+                <span>130 commits</span>
+                <span class="stat-add">+54705</span>
+                <span class="stat-del">-14161</span>
+              </div>
+              <div class="team-bar">
+                <div
+                  class="team-bar-fill"
+                  style="width: 39%; background: #a855f7"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar avatar-outline" style="background: #ffffff">
+              QDA
+            </div>
+            <div class="team-info">
+              <div class="team-name">Qream Design Agency</div>
+              <div class="team-stats">
+                <span>106 commits</span>
+                <span class="stat-add">+2861</span>
+                <span class="stat-del">-56026</span>
+              </div>
+              <div class="team-bar">
+                <div
+                  class="team-bar-fill"
+                  style="width: 32%; background: #ffffff"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" style="background: #3b82f6">KS</div>
+            <div class="team-info">
+              <div class="team-name">Kyrylo Storozhenko</div>
+              <div class="team-stats">
+                <span>23 commits</span>
+                <span class="stat-add">+109</span>
+                <span class="stat-del">-1469</span>
+              </div>
+              <div class="team-bar">
+                <div
+                  class="team-bar-fill"
+                  style="width: 7%; background: #3b82f6"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" style="background: #f59e0b">JP</div>
+            <div class="team-info">
+              <div class="team-name">Julien Petit</div>
+              <div class="team-stats">
+                <span>15 commits</span>
+                <span class="stat-add">+29</span>
+                <span class="stat-del">-24</span>
+              </div>
+              <div class="team-bar">
+                <div
+                  class="team-bar-fill"
+                  style="width: 4%; background: #f59e0b"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" style="background: #ef4444">EC</div>
+            <div class="team-info">
+              <div class="team-name">Enrico Camarda</div>
+              <div class="team-stats">
+                <span>4 commits</span>
+                <span class="stat-add">+0</span>
+                <span class="stat-del">-2</span>
+              </div>
+              <div class="team-bar">
+                <div
+                  class="team-bar-fill"
+                  style="width: 1%; background: #ef4444"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Monthly Activity</div>
+        <div class="chart-monthly">
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">60</div>
+            <div
+              class="chart-bar"
+              style="height: 78px; background: #22c55e"
+            ></div>
+            <div class="chart-bar-label">Jun '25</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">52</div>
+            <div
+              class="chart-bar"
+              style="height: 68px; background: #36b864"
+            ></div>
+            <div class="chart-bar-label">Jul '25</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">75</div>
+            <div
+              class="chart-bar"
+              style="height: 98px; background: #4aac6e"
+            ></div>
+            <div class="chart-bar-label">Aug '25</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">57</div>
+            <div
+              class="chart-bar"
+              style="height: 74px; background: #5e9f78"
+            ></div>
+            <div class="chart-bar-label">Sep '25</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">130</div>
+            <div
+              class="chart-bar"
+              style="height: 170px; background: #729382"
+            ></div>
+            <div class="chart-bar-label">Oct '25</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">128</div>
+            <div
+              class="chart-bar"
+              style="height: 167px; background: #86868c"
+            ></div>
+            <div class="chart-bar-label">Nov '25</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">46</div>
+            <div
+              class="chart-bar"
+              style="height: 60px; background: #9a7a96"
+            ></div>
+            <div class="chart-bar-label">Dec '25</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">20</div>
+            <div
+              class="chart-bar"
+              style="height: 26px; background: #ae6da0"
+            ></div>
+            <div class="chart-bar-label">Jan '26</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-value">36</div>
+            <div
+              class="chart-bar"
+              style="height: 47px; background: #a855f7"
+            ></div>
+            <div class="chart-bar-label">Feb '26</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Activity Patterns</div>
+        <div class="activity-row">
+          <div class="activity-card">
+            <h3>Day of Week</h3>
+            <div class="dow-row">
+              <div class="dow-label">Friday</div>
+              <div class="dow-bar" style="width: 100%; background: #22c55e">
+                169
+              </div>
+            </div>
+            <div class="dow-row">
+              <div class="dow-label">Wednesday</div>
+              <div class="dow-bar" style="width: 68%; background: #36b864">
+                116
+              </div>
+            </div>
+            <div class="dow-row">
+              <div class="dow-label">Monday</div>
+              <div class="dow-bar" style="width: 68%; background: #4aac6e">
+                116
+              </div>
+            </div>
+            <div class="dow-row">
+              <div class="dow-label">Tuesday</div>
+              <div class="dow-bar" style="width: 64%; background: #86868c">
+                109
+              </div>
+            </div>
+            <div class="dow-row">
+              <div class="dow-label">Thursday</div>
+              <div class="dow-bar" style="width: 52%; background: #9a7a96">
+                89
+              </div>
+            </div>
+            <div class="dow-row">
+              <div class="dow-label">Saturday</div>
+              <div class="dow-bar" style="width: 2%; background: #ae6da0">
+                4
+              </div>
+            </div>
+            <div class="dow-row">
+              <div class="dow-label">Sunday</div>
+              <div class="dow-bar" style="width: 0%; background: #a855f7">
+                1
+              </div>
+            </div>
+          </div>
+          <div class="activity-card">
+            <h3>Hour of Day</h3>
+            <div class="hour-row">
+              <div class="hour-label">00:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 5%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >4</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">01:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 5%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >4</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">02:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 1%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >1</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">04:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 1%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >1</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">05:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 1%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >1</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">07:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 2%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >2</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">08:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 10%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >8</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">09:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 24%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >19</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">10:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 40%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >31</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">11:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 55%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >43</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">12:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 67%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >52</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">13:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 96%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >74</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">14:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 74%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >57</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">15:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 88%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >68</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">16:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 100%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >77</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">17:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 84%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >65</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">18:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 72%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >56</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">19:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 15%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >12</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">20:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 3%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >3</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">21:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 15%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >12</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">22:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 3%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >3</span
+              >
+            </div>
+            <div class="hour-row">
+              <div class="hour-label">23:00</div>
+              <div
+                class="hour-bar"
+                style="
+                  width: 14%;
+                  background: linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--purple)
+                  );
+                "
+              ></div>
+              <span style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.4)"
+                >11</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Codebase Breakdown</div>
+        <div class="code-grid">
+          <div class="code-item" style="border-left: 3px solid #22c55e">
+            <div class="code-item-label">Twig</div>
+            <div class="code-item-value">
+              99
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub">9739 lines</div>
+          </div>
+          <div class="code-item" style="border-left: 3px solid #a855f7">
+            <div class="code-item-label">PHP</div>
+            <div class="code-item-value">
+              76
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub">7322 lines</div>
+          </div>
+          <div class="code-item" style="border-left: 3px solid #3b82f6">
+            <div class="code-item-label">TypeScript</div>
+            <div class="code-item-value">
+              19
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub">1589 lines</div>
+          </div>
+          <div class="code-item" style="border-left: 3px solid #f59e0b">
+            <div class="code-item-label">CSS/SCSS</div>
+            <div class="code-item-value">
+              25
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub">34338 lines</div>
+          </div>
+          <div class="code-item" style="border-left: 3px solid #ef4444">
+            <div class="code-item-label">JavaScript</div>
+            <div class="code-item-value">
+              2
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub">37 lines</div>
+          </div>
+          <div class="code-item" style="border-left: 3px solid #ec4899">
+            <div class="code-item-label">YAML</div>
+            <div class="code-item-value">
+              45
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub"></div>
+          </div>
+          <div class="code-item" style="border-left: 3px solid #06b6d4">
+            <div class="code-item-label">SQL</div>
+            <div class="code-item-value">
+              12
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub"></div>
+          </div>
+          <div class="code-item" style="border-left: 3px solid #8b5cf6">
+            <div class="code-item-label">SVG</div>
+            <div class="code-item-value">
+              137
+              <span
+                style="
+                  font-size: 0.8rem;
+                  font-weight: 400;
+                  color: rgba(255, 255, 255, 0.4);
+                "
+                >files</span
+              >
+            </div>
+            <div class="code-item-sub"></div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Fun Facts</div>
+        <div class="facts-grid">
+          <div class="fact-card">
+            <div class="fact-icon">📝</div>
+            <div class="fact-label">Most Modified File</div>
+            <div class="fact-value">
+              templates/content/default.html.twig<br /><span
+                style="color: var(--green)"
+                >47 modifications</span
+              >
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🚀</div>
+            <div class="fact-label">Largest Single Commit</div>
+            <div class="fact-value">
+              Add dump 31.10.25<br /><span style="color: var(--purple)"
+                >31589 lines changed</span
+              >
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🌅</div>
+            <div class="fact-label">First Commit</div>
+            <div class="fact-value">
+              "Init"<br /><span style="color: var(--text-dim)">2025-06-03</span>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🏁</div>
+            <div class="fact-label">Latest Commit</div>
+            <div class="fact-value">
+              "Merge branch 'qream/dv/post-deployment-fixes' into
+              'development'"<br /><span style="color: var(--text-dim)"
+                >2026-02-13</span
+              >
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🗂️</div>
+            <div class="fact-label">Files Created / Deleted</div>
+            <div class="fact-value">
+              <span style="color: var(--green)">803 created</span> &middot;
+              <span style="color: #ef4444">178 deleted</span>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🔀</div>
+            <div class="fact-label">Commit Types</div>
+            <div class="fact-value">372 direct &middot; 232 merges</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🌙</div>
+            <div class="fact-label">Weekend Commits</div>
+            <div class="fact-value">
+              5
+              <span style="color: var(--text-dim); font-size: 0.82rem"
+                >(work-life balance!)</span
+              >
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">☕</div>
+            <div class="fact-label">Estimated Coffees</div>
+            <div class="fact-value">~604</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        Generated on 2026-02-13 19:11 &middot; Branch: development<br />
+        <div class="powered">Built by Qream</div>
+      </div>
+    </div>
+  </body>
+</html>
